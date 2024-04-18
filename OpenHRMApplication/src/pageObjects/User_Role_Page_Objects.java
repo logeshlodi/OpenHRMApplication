@@ -17,11 +17,11 @@ public class User_Role_Page_Objects {
 	public static WebElement userRoleValue;
 	@FindBy(xpath="//tr/td[5]")
 	public static WebElement userStatusValue;
-	@FindBy(linkText="Admin")
+	@FindBy(xpath="//a[@href='/web/index.php/admin/viewAdminModule']")
 	public static WebElement adminLink;
-	@FindBy(linkText="User Management")
+	@FindBy(xpath="//span[normalize-space()='User Management']")
 	public static WebElement userManagementLink;
-	@FindBy(linkText="Users")
+	@FindBy(xpath="//div[@id='app']//header[@class='oxd-topbar']//nav[@role='navigation']/ul//ul[@role='menu']/li")
 	public static WebElement usersLink;	
 
 }
