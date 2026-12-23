@@ -1,2 +1,15 @@
-/bin/
-/target/
+# Build output, TestNG reports, logs and screenshots all live under target/
+target/
+test-output/
+log/
+*.log
+
+# IDE files: each learner's IDE recreates them from pom.xml
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+bin/
+.DS_Store
