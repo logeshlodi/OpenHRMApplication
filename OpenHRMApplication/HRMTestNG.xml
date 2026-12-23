@@ -1,16 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="HRM Test Suite">
+<!--
+  The full suite: fast unit checks first, then the browser tests against the OrangeHRM demo.
+  parallel="methods" works because every test gets its own browser (see DriverManager).
+  Two threads are kind to the shared demo server; raise thread-count for your own environment.
+-->
+<suite name="HRM Test Suite" parallel="methods" thread-count="2" data-provider-thread-count="2">
 
-	<test name="Pending Leave Request Test case">
-		<classes>
-			<class name="testCases.Test_Pending_Leave_Request"></class>
-		</classes>
-	</test>
+    <listeners>
+        <listener class-name="com.lodi.orangehrm.listeners.RetryTransformer"/>
+        <listener class-name="com.lodi.orangehrm.listeners.ScreenshotOnFailureListener"/>
+    </listeners>
 
-	 <test name="Check User Role test case">
-		<classes>
-			<class name="testCases.Test_User_Role"></class>
-		</classes>
-	</test>
+    <test name="Unit checks (no browser)" parallel="none">
+        <groups>
+            <run>
+                <include name="unit"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.lodi.orangehrm.unit"/>
+        </packages>
+    </test>
+
+    <test name="Login">
+        <classes>
+            <class name="com.lodi.orangehrm.tests.LoginTest"/>
+        </classes>
+    </test>
+
+    <test name="Pending Leave Request Test case">
+        <classes>
+            <class name="com.lodi.orangehrm.tests.PendingLeaveRequestTest"/>
+        </classes>
+    </test>
+
+    <test name="Check User Role test case">
+        <classes>
+            <class name="com.lodi.orangehrm.tests.UserRoleTest"/>
+        </classes>
+    </test>
 </suite>

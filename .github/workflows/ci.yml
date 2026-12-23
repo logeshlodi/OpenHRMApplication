@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Weekly run, so a change on the OrangeHRM demo shows up even when nobody pushes.
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+    working-directory: OpenHRMApplication
+
+env:
+  SE_AVOID_STATS: "true"
+
+jobs:
+  unit:
+    name: Unit checks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+      - name: Build and run unit checks
+        run: ./mvnw -B -ntp test -Dsuite=unit.xml
+
+  ui:
+    name: OrangeHRM demo (${{ matrix.browser }})
+    needs: unit
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chrome
+          - browser: firefox
+          # Ubuntu 24.04 blocks the sandbox Edge starts in, so Edge exits at once without this flag.
+          - browser: edge
+            args: --no-sandbox
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+      - name: Run the full suite headless
+        run: ./mvnw -B -ntp test -Dbrowser=${{ matrix.browser }} -Dheadless=true "-Dbrowser.args=${{ matrix.args }}"
+      - name: Keep reports, logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.browser }}
+          path: |
+            OpenHRMApplication/target/surefire-reports/
+            OpenHRMApplication/target/logs/
+            OpenHRMApplication/target/screenshots/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  grid:
+    name: Selenium Grid (remote Chrome)
+    needs: unit
+    runs-on: ubuntu-latest
+    services:
+      selenium:
+        image: selenium/standalone-chrome:latest
+        ports:
+          - 4444:4444
+        options: --shm-size=2g
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+      - name: Wait for the Grid
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:4444/status | grep -q '"ready": *true' && exit 0
+            sleep 2
+          done
+          echo "Grid did not become ready"; exit 1
+      - name: Run the smoke suite on the Grid
+        run: ./mvnw -B -ntp test -Dsuite=smoke.xml -Dgrid.url=http://localhost:4444 -Dheadless=true
+      - name: Keep reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-grid
+          path: |
+            OpenHRMApplication/target/surefire-reports/
+            OpenHRMApplication/target/logs/
+            OpenHRMApplication/target/screenshots/
+          if-no-files-found: ignore
+          retention-days: 14
