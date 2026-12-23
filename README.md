@@ -4,6 +4,7 @@
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-green)
 ![TestNG 7.13](https://img.shields.io/badge/TestNG-7.13-orange)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A learning project for **Selenium WebDriver + TestNG + the Page Object Model**, written against the
 public [OrangeHRM demo](https://opensource-demo.orangehrmlive.com/). It started in 2021 as a small
@@ -135,3 +136,7 @@ and pass them from a secret store as `ORANGEHRM_PASSWORD`.
 ## Contributing and security
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE). OrangeHRM is a trademark of OrangeHRM Inc.; this project only tests its public demo.

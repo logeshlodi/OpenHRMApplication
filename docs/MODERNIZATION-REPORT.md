@@ -77,6 +77,7 @@ that hold whatever other visitors do, and UI tests retry once.
 | new `mvnw`, `.mvn/` | Maven wrapper | | Maven 3.10.3 | Same Maven for everyone | |
 | new `.github/workflows/ci.yml` | CI | | Unit (Ubuntu, Windows), Chrome, Firefox, Edge, Grid, weekly | Proof that every example runs | |
 | new `.github/dependabot.yml` | Updates | | Maven + Actions, grouped, Surefire 3.6+ skipped | Stay current | |
+| new `LICENSE` | Licence | No licence: others could not legally reuse the code | MIT | Matches the owner's other learning repositories | |
 | new docs and community files | Docs | No README | README, 5 guides, CONTRIBUTING, SECURITY, CHANGELOG, templates, CODEOWNERS | Learning and portfolio use | |
 
 ## Dependency report

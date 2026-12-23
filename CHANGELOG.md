@@ -14,6 +14,7 @@ Modernization for OrangeHRM 5 and current tooling. Details and validation result
 - Removed unused libraries (MySQL connector, Apache POI, commons-io, ExtentReports 3, WebDriverManager)
 - Removed committed reports, logs and IDE files
 - GitHub Actions CI, Dependabot, documentation, community files
+- MIT licence
 
 ## 1.0.0 (2021)
 
