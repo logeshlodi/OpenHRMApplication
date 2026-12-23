@@ -60,7 +60,12 @@ public class SystemUsersPage extends BasePage {
 
     public SystemUsersPage search() {
         log.info("Searching system users");
+        List<WebElement> before = all(ROWS);
         click(SEARCH);
+        // The table is redrawn after a search. Wait for the old rows to go, so we never read them.
+        if (!before.isEmpty()) {
+            waitUntilStale(before.get(0));
+        }
         waitForSpinnerToGo();
         return this;
     }
@@ -90,12 +95,13 @@ public class SystemUsersPage extends BasePage {
                 + "/ancestor::div[contains(@class,'oxd-input-group')]//" + control);
     }
 
+    /** Reads one column; if the table is redrawn while we read, reads it again. */
     private List<String> column(int index) {
-        return all(ROWS).stream()
+        return retryWhenStale(() -> all(ROWS).stream()
                 .map(row -> row.findElements(CELLS))
                 .map(cells -> cells.get(index))
                 .map(WebElement::getText)
                 .map(String::trim)
-                .toList();
+                .toList());
     }
 }

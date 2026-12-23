@@ -1,9 +1,13 @@
 package com.lodi.orangehrm.driver;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.MalformedURLException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Optional;
 
 import org.openqa.selenium.Capabilities;
@@ -40,8 +44,23 @@ public final class DriverFactory {
         return switch (browser) {
             case CHROME -> new ChromeDriver((ChromeOptions) options);
             case FIREFOX -> new FirefoxDriver((FirefoxOptions) options);
-            case EDGE -> new EdgeDriver((EdgeOptions) options);
+            case EDGE -> new EdgeDriver(withOwnProfile((EdgeOptions) options));
         };
+    }
+
+    /**
+     * Edge on Linux shares one default profile folder, so a second Edge started in parallel exits
+     * at once ("Chrome instance exited"). A fresh temporary profile per browser avoids that.
+     */
+    private static EdgeOptions withOwnProfile(EdgeOptions options) {
+        try {
+            Path profile = Files.createTempDirectory("edge-profile-");
+            profile.toFile().deleteOnExit();
+            options.addArguments("--user-data-dir=" + profile);
+            return options;
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not create a temporary Edge profile", e);
+        }
     }
 
     /** Package-private so a unit test can check the options without starting a browser. */

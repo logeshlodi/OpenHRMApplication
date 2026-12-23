@@ -1,10 +1,14 @@
 package com.lodi.orangehrm.pages;
 
+import java.time.Duration;
 import java.util.List;
+import java.util.function.Supplier;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -57,6 +61,23 @@ public abstract class BasePage {
 
     protected void waitForSpinnerToGo() {
         wait.until(ExpectedConditions.invisibilityOfElementLocated(LOADING_SPINNER));
+    }
+
+    /** Waits a short while for an element to leave the page; carries on if it never does. */
+    protected void waitUntilStale(WebElement element) {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(5)).until(ExpectedConditions.stalenessOf(element));
+        } catch (TimeoutException e) {
+            log.debug("Element stayed on the page; the content may simply not have changed");
+        }
+    }
+
+    /**
+     * A "stale element" means the page redrew the element after we found it. Single-page apps
+     * such as OrangeHRM 5 do this often, so reading a table retries until it holds still.
+     */
+    protected <T> T retryWhenStale(Supplier<T> read) {
+        return wait.ignoring(StaleElementReferenceException.class).until(d -> read.get());
     }
 
     protected void waitForUrlToContain(String fragment) {
