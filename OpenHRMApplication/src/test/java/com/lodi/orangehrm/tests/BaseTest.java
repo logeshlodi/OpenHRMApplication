@@ -31,7 +31,7 @@ public abstract class BaseTest {
     public void startBrowser(ITestResult result) {
         log.info("Starting {} for {}", config.browser(), result.getMethod().getMethodName());
         WebDriver driver = DriverFactory.create(BrowserType.from(config.browser()), config.headless(),
-                config.gridUrl());
+                config.browserArgs(), config.gridUrl());
         driver.manage().timeouts().pageLoadTimeout(config.pageLoadTimeout());
         DriverManager.start(driver);
         driver.get(config.baseUrl());

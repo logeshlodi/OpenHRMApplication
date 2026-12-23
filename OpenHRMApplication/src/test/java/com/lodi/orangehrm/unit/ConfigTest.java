@@ -57,6 +57,13 @@ public class ConfigTest {
     }
 
     @Test(groups = "unit")
+    public void browserArgsAreSplitOnCommas() {
+        var config = ConfigProbe.of(props("browser.args", " --no-sandbox, ,--lang=en "), Map.of(), new Properties());
+        assertThat(config.browserArgs()).containsExactly("--no-sandbox", "--lang=en");
+        assertThat(ConfigProbe.of(new Properties(), Map.of(), new Properties()).browserArgs()).isEmpty();
+    }
+
+    @Test(groups = "unit")
     public void missingSettingNamesAllThreeWaysToSetIt() {
         var config = ConfigProbe.of(new Properties(), Map.of(), new Properties());
         assertThatThrownBy(config::baseUrl)

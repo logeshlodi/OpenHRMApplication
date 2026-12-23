@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.time.Duration;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
@@ -91,6 +93,12 @@ public final class Config {
 
     public boolean headless() {
         return flag("headless");
+    }
+
+    /** Extra browser flags, comma separated, e.g. {@code --no-sandbox,--lang=en}. */
+    public List<String> browserArgs() {
+        return find("browser.args").map(value -> Arrays.stream(value.split(","))
+                .map(String::trim).filter(arg -> !arg.isEmpty()).toList()).orElse(List.of());
     }
 
     public Optional<String> gridUrl() {

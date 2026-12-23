@@ -63,6 +63,21 @@ public abstract class BasePage {
         wait.until(ExpectedConditions.invisibilityOfElementLocated(LOADING_SPINNER));
     }
 
+    /**
+     * After a click that reloads data, the spinner can appear a moment later. Checking only
+     * "spinner gone" right after the click passes too early and reads the old data, so first
+     * give the spinner a short chance to show up, then wait for it to go.
+     */
+    protected void waitForReload() {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(3))
+                    .until(ExpectedConditions.presenceOfElementLocated(LOADING_SPINNER));
+        } catch (TimeoutException e) {
+            log.debug("No spinner seen; the reload was quick or did not happen");
+        }
+        waitForSpinnerToGo();
+    }
+
     /** Waits a short while for an element to leave the page; carries on if it never does. */
     protected void waitUntilStale(WebElement element) {
         try {

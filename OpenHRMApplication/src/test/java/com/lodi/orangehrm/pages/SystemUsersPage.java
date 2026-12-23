@@ -66,7 +66,7 @@ public class SystemUsersPage extends BasePage {
         if (!before.isEmpty()) {
             waitUntilStale(before.get(0));
         }
-        waitForSpinnerToGo();
+        waitForReload();
         return this;
     }
 

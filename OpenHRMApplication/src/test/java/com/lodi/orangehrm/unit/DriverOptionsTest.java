@@ -35,6 +35,12 @@ public class DriverOptionsTest {
     }
 
     @Test(groups = "unit")
+    public void extraArgsAreAdded() {
+        assertThat(args(DriverOptionsProbe.options(BrowserType.EDGE, true, List.of("--no-sandbox")),
+                "ms:edgeOptions")).contains("--headless=new", "--no-sandbox");
+    }
+
+    @Test(groups = "unit")
     public void browserNamesMatchTheGrid() {
         assertThat(DriverOptionsProbe.options(BrowserType.CHROME, true).getBrowserName()).isEqualTo("chrome");
         assertThat(DriverOptionsProbe.options(BrowserType.FIREFOX, true).getBrowserName()).isEqualTo("firefox");
