@@ -200,3 +200,10 @@
 2024-04-18 16:27:53 INFO  Test_Pending_Leave_Request:33 - Getting the Pending Leave Request Details
 2024-04-18 16:28:26 INFO  Test_User_Role:39 - Navigating to Users Page
 2024-04-18 16:28:56 INFO  CommonFunctions:59 - Execution done. Closing the browser
+2025-11-30 07:46:13 INFO  CommonFunctions:34 - Orange HRM Test Begins
+2025-11-30 07:46:13 INFO  CommonFunctions:35 - Loading the property file
+2025-11-30 07:46:13 INFO  CommonFunctions:44 - Launching Chrome
+2025-11-30 07:46:15 INFO  CommonFunctions:52 - Navigating to Application
+2025-11-30 07:46:16 INFO  Test_Pending_Leave_Request:18 - Logging in to the application
+2025-11-30 07:46:33 INFO  Test_User_Role:39 - Navigating to Users Page
+2025-11-30 07:46:34 INFO  CommonFunctions:59 - Execution done. Closing the browser

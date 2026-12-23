@@ -6,8 +6,8 @@ import java.io.IOException;
 import java.util.Properties;
 import java.util.concurrent.TimeUnit;
 
-import org.apache.log4j.Logger;
-import org.apache.log4j.PropertyConfigurator;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -18,8 +18,8 @@ public class CommonFunctions {
 	public static WebDriver driver=null;
 	public static Properties properties=null;
 
-	static Logger logger = Logger.getLogger(CommonFunctions.class);
-
+	private static final Logger log = LogManager.getLogger(CommonFunctions.class);
+	
 	public Properties loadPropertyFile() throws IOException{
 		FileInputStream fileInputStream= new FileInputStream("config.properties");
 		properties= new Properties();
