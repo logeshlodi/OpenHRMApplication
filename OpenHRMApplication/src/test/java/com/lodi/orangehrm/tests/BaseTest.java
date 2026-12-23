@@ -2,6 +2,7 @@ package com.lodi.orangehrm.tests;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
@@ -34,7 +35,21 @@ public abstract class BaseTest {
                 config.browserArgs(), config.gridUrl());
         driver.manage().timeouts().pageLoadTimeout(config.pageLoadTimeout());
         DriverManager.start(driver);
-        driver.get(config.baseUrl());
+        open(driver, config.baseUrl());
+    }
+
+    /**
+     * Opens the first page, trying once more if it times out. A setup method that fails skips the
+     * whole test with no retry, and a freshly started browser on a busy CI machine sometimes stalls
+     * on its first page (seen with Edge: "Timed out receiving message from renderer").
+     */
+    private void open(WebDriver driver, String url) {
+        try {
+            driver.get(url);
+        } catch (TimeoutException e) {
+            log.warn("First page load timed out, trying once more: {}", e.getMessage().lines().findFirst().orElse(""));
+            driver.get(url);
+        }
     }
 
     @AfterMethod(alwaysRun = true)
