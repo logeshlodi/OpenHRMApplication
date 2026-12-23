@@ -48,24 +48,23 @@ The full path, with what to read and try at each step, is in [docs/LEARNING-ROAD
 OpenHRMApplication/                 repository root
 ├── .github/                        CI workflow, Dependabot, issue and PR templates
 ├── docs/                           learning roadmap, design notes, interview prep, setup, report
-└── OpenHRMApplication/             the Maven project
-    ├── pom.xml
-    ├── mvnw, mvnw.cmd, .mvn/       Maven wrapper
-    ├── HRMTestNG.xml               full suite: unit checks + all browser tests
-    ├── smoke.xml                   tests tagged "smoke"
-    ├── unit.xml                    unit checks only (no browser)
-    └── src/test/
-        ├── java/com/lodi/orangehrm/
-        │   ├── config/             Config: file < environment < -D flags
-        │   ├── driver/             BrowserType, DriverFactory, DriverManager (one browser per thread)
-        │   ├── pages/              BasePage, LoginPage, DashboardPage, LeaveListPage, SystemUsersPage
-        │   │   └── components/     SideMenu, TopBar
-        │   ├── listeners/          RetryAnalyzer, RetryTransformer, ScreenshotOnFailureListener
-        │   ├── tests/              BaseTest and the browser tests
-        │   └── unit/               fast checks of the framework itself
-        └── resources/
-            ├── config.properties   default settings
-            └── log4j2.xml          logging setup
+├── pom.xml
+├── mvnw, mvnw.cmd, .mvn/           Maven wrapper
+├── HRMTestNG.xml                   full suite: unit checks + all browser tests
+├── smoke.xml                       tests tagged "smoke"
+├── unit.xml                        unit checks only (no browser)
+└── src/test/
+    ├── java/com/lodi/orangehrm/
+    │   ├── config/             Config: file < environment < -D flags
+    │   ├── driver/             BrowserType, DriverFactory, DriverManager (one browser per thread)
+    │   ├── pages/              BasePage, LoginPage, DashboardPage, LeaveListPage, SystemUsersPage
+    │   │   └── components/     SideMenu, TopBar
+    │   ├── listeners/          RetryAnalyzer, RetryTransformer, ScreenshotOnFailureListener
+    │   ├── tests/              BaseTest and the browser tests
+    │   └── unit/               fast checks of the framework itself
+    └── resources/
+        ├── config.properties   default settings
+        └── log4j2.xml          logging setup
 ```
 
 ## Prerequisites
@@ -76,7 +75,7 @@ OpenHRMApplication/                 repository root
 
 ## Running the tests
 
-All commands run inside the `OpenHRMApplication/` folder. On Windows use `mvnw.cmd` instead of `./mvnw`.
+All commands run from the repository root. On Windows use `mvnw.cmd` instead of `./mvnw`.
 
 | What | Command |
 |---|---|
@@ -91,7 +90,7 @@ To start a local Grid with Docker: `docker run -d -p 4444:4444 --shm-size=2g sel
 
 ## Reports, logs and screenshots
 
-Everything lands under `OpenHRMApplication/target/`, which `./mvnw clean` removes and Git ignores:
+Everything lands under `target/`, which `./mvnw clean` removes and Git ignores:
 
 - `target/surefire-reports/index.html` and `emailable-report.html`: the TestNG reports
 - `target/logs/orangehrm.log`: the Log4j 2 log of the run

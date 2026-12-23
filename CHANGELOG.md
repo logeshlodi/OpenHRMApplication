@@ -1,5 +1,11 @@
 # Changelog
 
+## Project folder flattened (December 2026)
+
+- The project files moved from the `OpenHRMApplication/` subfolder to the repository root, so a clone
+  opens straight into the project. CI, Dependabot, ignore rules and docs now use root paths, and the
+  two `.gitignore` files are now one.
+
 ## 2.0.0 (December 2026)
 
 Modernization for OrangeHRM 5 and current tooling. Details and validation results are in
