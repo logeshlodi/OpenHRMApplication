@@ -10,7 +10,7 @@
 
 ## IntelliJ IDEA
 
-1. File > Open, pick the `OpenHRMApplication/pom.xml` file, open as project.
+1. File > Open, pick the `pom.xml` file, open as project.
 2. Project Structure > SDK: 25.
 3. Right-click `HRMTestNG.xml` > Run, or run a single test class from its gutter icon.
 4. To pass settings, add them to the run configuration's VM options, for example `-Dbrowser=firefox`.

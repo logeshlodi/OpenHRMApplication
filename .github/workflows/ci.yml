@@ -19,7 +19,6 @@ concurrency:
 defaults:
   run:
     shell: bash
-    working-directory: OpenHRMApplication
 
 env:
   SE_AVOID_STATS: "true"
@@ -71,9 +70,9 @@ jobs:
         with:
           name: results-${{ matrix.browser }}
           path: |
-            OpenHRMApplication/target/surefire-reports/
-            OpenHRMApplication/target/logs/
-            OpenHRMApplication/target/screenshots/
+            target/surefire-reports/
+            target/logs/
+            target/screenshots/
           if-no-files-found: ignore
           retention-days: 14
 
@@ -109,8 +108,8 @@ jobs:
         with:
           name: results-grid
           path: |
-            OpenHRMApplication/target/surefire-reports/
-            OpenHRMApplication/target/logs/
-            OpenHRMApplication/target/screenshots/
+            target/surefire-reports/
+            target/logs/
+            target/screenshots/
           if-no-files-found: ignore
           retention-days: 14

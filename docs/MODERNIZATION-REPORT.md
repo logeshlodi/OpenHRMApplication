@@ -137,7 +137,7 @@ that hold whatever other visitors do, and UI tests retry once.
 
 ## Migration notes
 
-- Run from `OpenHRMApplication/` with `./mvnw`, not your system Maven.
+- Run from the repository root with `./mvnw`, not your system Maven.
 - `config.properties` moved to `src/test/resources`; `DriverLocation` is gone.
 - Package `com.lodi.orangehrm` replaces `testCases`, `pageObjects`, `commonFunctions`.
 - `HRMTestNG.xml` keeps its name; point any old run configuration at it again.
