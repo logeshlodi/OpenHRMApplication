@@ -60,13 +60,7 @@ public class SystemUsersPage extends BasePage {
 
     public SystemUsersPage search() {
         log.info("Searching system users");
-        List<WebElement> before = all(ROWS);
-        click(SEARCH);
-        // The table is redrawn after a search. Wait for the old rows to go, so we never read them.
-        if (!before.isEmpty()) {
-            waitUntilStale(before.get(0));
-        }
-        waitForReload();
+        clickAndWaitForNewResults(SEARCH);
         return this;
     }
 

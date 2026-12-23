@@ -12,9 +12,6 @@ import org.openqa.selenium.WebDriver;
  */
 public class LeaveListPage extends BasePage {
 
-    /** The "(3) Records Found" text above the table; the toast that says the same is excluded. */
-    private static final By RECORDS_LABEL = By.xpath("//span[contains(normalize-space(),'Record')]"
-            + "[contains(normalize-space(),'Found')][not(ancestor::*[contains(@class,'oxd-toast')])]");
     private static final By ROWS = By.cssSelector(".oxd-table-body .oxd-table-card");
     private static final By STATUS_CHIPS = By.cssSelector(".oxd-multiselect-chips-area .oxd-chip");
 

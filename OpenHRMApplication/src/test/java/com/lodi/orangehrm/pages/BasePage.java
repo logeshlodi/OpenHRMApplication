@@ -28,6 +28,10 @@ public abstract class BasePage {
     /** OrangeHRM shows this spinner while a table or form reloads. */
     private static final By LOADING_SPINNER = By.cssSelector(".oxd-loading-spinner");
 
+    /** The "(3) Records Found" text above OrangeHRM tables; the toast that says the same is excluded. */
+    protected static final By RECORDS_LABEL = By.xpath("//span[contains(normalize-space(),'Record')]"
+            + "[contains(normalize-space(),'Found')][not(ancestor::*[contains(@class,'oxd-toast')])]");
+
     protected final Logger log = LogManager.getLogger(getClass());
     protected final WebDriver driver;
     protected final WebDriverWait wait;
@@ -78,13 +82,28 @@ public abstract class BasePage {
         waitForSpinnerToGo();
     }
 
-    /** Waits a short while for an element to leave the page; carries on if it never does. */
-    protected void waitUntilStale(WebElement element) {
+    /** The records label's text now, or "" if the page has none. */
+    protected String recordsLabelText() {
+        return all(RECORDS_LABEL).stream().findFirst().map(e -> e.getText().trim()).orElse("");
+    }
+
+    /**
+     * Clicks a button that reloads a table, then waits until the "(n) Records Found" label shows
+     * a new value. A spinner alone is not enough: the first CI runs of this project caught Chrome
+     * and Firefox reading the old rows. If the new result has the same label, carry on after a
+     * short wait.
+     */
+    protected void clickAndWaitForNewResults(By button) {
+        String before = recordsLabelText();
+        click(button);
         try {
-            new WebDriverWait(driver, Duration.ofSeconds(5)).until(ExpectedConditions.stalenessOf(element));
+            new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .ignoring(StaleElementReferenceException.class)
+                    .until(d -> !recordsLabelText().equals(before));
         } catch (TimeoutException e) {
-            log.debug("Element stayed on the page; the content may simply not have changed");
+            log.debug("Records label stayed '{}'; the result may be the same as before", before);
         }
+        waitForReload();
     }
 
     /**
