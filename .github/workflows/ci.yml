@@ -32,8 +32,8 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "25"
@@ -56,8 +56,8 @@ jobs:
           - browser: edge
             args: --no-sandbox,--no-first-run,--disable-dev-shm-usage
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "25"
@@ -66,7 +66,7 @@ jobs:
         run: ./mvnw -B -ntp test -Dbrowser=${{ matrix.browser }} -Dheadless=true "-Dbrowser.args=${{ matrix.args }}"
       - name: Keep reports, logs and screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: results-${{ matrix.browser }}
           path: |
@@ -87,8 +87,8 @@ jobs:
           - 4444:4444
         options: --shm-size=2g
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "25"
@@ -104,7 +104,7 @@ jobs:
         run: ./mvnw -B -ntp test -Dsuite=smoke.xml -Dgrid.url=http://localhost:4444 -Dheadless=true
       - name: Keep reports and screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: results-grid
           path: |
