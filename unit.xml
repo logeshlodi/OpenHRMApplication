@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Unit checks only: no browser and no network. Run with: ./mvnw test -Dsuite=unit.xml -->
+<suite name="Unit checks">
+    <test name="Unit checks (no browser)">
+        <groups>
+            <run>
+                <include name="unit"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.lodi.orangehrm.unit"/>
+        </packages>
+    </test>
+</suite>
