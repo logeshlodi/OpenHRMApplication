@@ -4,7 +4,7 @@
 
 1. Install JDK 25 and check it: `java -version`.
 2. Install Chrome (or Firefox or Edge).
-3. Clone the repository and open a terminal in the `OpenHRMApplication/` folder.
+3. Clone the repository and open a terminal in the `project-pom-orangehrm/` folder.
 4. Run `./mvnw test -Dsuite=suites/unit.xml` (Windows: `mvnw.cmd test -Dsuite=suites/unit.xml`). The first run downloads Maven and the libraries.
 5. Run `./mvnw test` to run the browser tests against the OrangeHRM demo.
 
@@ -18,14 +18,14 @@
 ## Eclipse
 
 1. Install the TestNG plugin from the Eclipse Marketplace.
-2. File > Import > Existing Maven Projects, pick the `OpenHRMApplication/` folder.
+2. File > Import > Existing Maven Projects, pick the `project-pom-orangehrm/` folder.
 3. Right-click `suites/regression.xml` > Run As > TestNG Suite.
 
 (The old Eclipse files were removed from Git: Eclipse recreates them from `pom.xml`.)
 
 ## VS Code
 
-Install the "Extension Pack for Java" and "TestNG" extensions, open the `OpenHRMApplication/` folder,
+Install the "Extension Pack for Java" and "TestNG" extensions, open the `project-pom-orangehrm/` folder,
 and use the Testing view.
 
 ## Troubleshooting

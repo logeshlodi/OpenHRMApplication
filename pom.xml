@@ -17,9 +17,9 @@
     <groupId>io.github.logeshlodi</groupId>
     <artifactId>project-pom-orangehrm</artifactId>
     <version>2.0.0-SNAPSHOT</version>
-    <name>OpenHRMApplication</name>
+    <name>project-pom-orangehrm</name>
     <description>Selenium 4 + TestNG + Page Object Model learning framework for the OrangeHRM demo</description>
-    <url>https://github.com/logeshlodi/OpenHRMApplication</url>
+    <url>https://github.com/logeshlodi/project-pom-orangehrm</url>
 
     <properties>
         <java.version>25</java.version>

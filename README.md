@@ -1,6 +1,6 @@
-# OpenHRMApplication
+# project-pom-orangehrm
 
-[![CI](https://github.com/logeshlodi/OpenHRMApplication/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/OpenHRMApplication/actions/workflows/ci.yml)
+[![CI](https://github.com/logeshlodi/project-pom-orangehrm/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/project-pom-orangehrm/actions/workflows/ci.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-green)
 ![TestNG 7.13](https://img.shields.io/badge/TestNG-7.13-orange)
@@ -45,7 +45,7 @@ The full path, with what to read and try at each step, is in [docs/learning-road
 ## Folder structure
 
 ```
-OpenHRMApplication/                 repository root
+project-pom-orangehrm/                 repository root
 ├── .github/                        CI workflow, Dependabot, issue and PR templates
 ├── docs/                           learning roadmap, design notes, interview prep, setup, report
 ├── pom.xml
