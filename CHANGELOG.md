@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Renamed to the naming convention shared by all the learning repos: package
+  `io.github.logeshlodi.orangehrm` (was `com.lodi.orangehrm`), suite files in `suites/`
+  (`HRMTestNG.xml` is now `suites/regression.xml`; `smoke.xml` and `unit.xml` moved there too),
+  `ConfigProbe` and `DriverOptionsProbe` are now `ConfigTestUtils` and `DriverOptionsTestUtils`,
+  `SideMenu` and `TopBar` are now `SideMenuComponent` and `TopBarComponent`, docs are lowercase
+  kebab-case, and the Maven coordinates are `io.github.logeshlodi:project-pom-orangehrm`.
+  Run a suite with `./mvnw test -Dsuite=suites/unit.xml`. Behaviour and the tests CI runs are unchanged.
+
 ## Project folder flattened (December 2026)
 
 - The project files moved from the `OpenHRMApplication/` subfolder to the repository root, so a clone
@@ -9,7 +19,7 @@
 ## 2.0.0 (December 2026)
 
 Modernization for OrangeHRM 5 and current tooling. Details and validation results are in
-[docs/MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md).
+[docs/modernization-report.md](docs/modernization-report.md).
 
 - Java 25, Maven wrapper 3.10.3, Selenium 4.55.0, TestNG 7.13.0, AssertJ 3.27.7, Log4j 2.26.1
 - Tests moved to `src/test/java`, package `com.lodi.orangehrm`

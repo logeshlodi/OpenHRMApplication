@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Smoke run: only tests tagged groups = "smoke", one per feature. Use it for a quick check
+  after a deploy or in a Selenium Grid run. Run with: ./mvnw test -Dsuite=suites/smoke.xml
+-->
+<suite name="Smoke" parallel="methods" thread-count="2">
+    <listeners>
+        <listener class-name="io.github.logeshlodi.orangehrm.listeners.RetryTransformer"/>
+        <listener class-name="io.github.logeshlodi.orangehrm.listeners.ScreenshotOnFailureListener"/>
+    </listeners>
+    <test name="Smoke">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="io.github.logeshlodi.orangehrm.tests"/>
+        </packages>
+    </test>
+</suite>
