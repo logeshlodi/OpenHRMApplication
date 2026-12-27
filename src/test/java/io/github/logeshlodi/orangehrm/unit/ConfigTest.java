@@ -14,11 +14,11 @@ import io.github.logeshlodi.orangehrm.config.ConfigTestUtils;
 public class ConfigTest {
 
     private static Properties props(String... keyValues) {
-        Properties p = new Properties();
+        Properties properties = new Properties();
         for (int i = 0; i < keyValues.length; i += 2) {
-            p.setProperty(keyValues[i], keyValues[i + 1]);
+            properties.setProperty(keyValues[i], keyValues[i + 1]);
         }
-        return p;
+        return properties;
     }
 
     @Test(groups = "unit")
