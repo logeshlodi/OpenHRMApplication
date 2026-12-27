@@ -39,7 +39,7 @@ jobs:
           java-version: "25"
           cache: maven
       - name: Build and run unit checks
-        run: ./mvnw -B -ntp test -Dsuite=unit.xml
+        run: ./mvnw -B -ntp test -Dsuite=suites/unit.xml
 
   ui:
     name: OrangeHRM demo (${{ matrix.browser }})
@@ -101,7 +101,7 @@ jobs:
           done
           echo "Grid did not become ready"; exit 1
       - name: Run the smoke suite on the Grid
-        run: ./mvnw -B -ntp test -Dsuite=smoke.xml -Dgrid.url=http://localhost:4444 -Dheadless=true
+        run: ./mvnw -B -ntp test -Dsuite=suites/smoke.xml -Dgrid.url=http://localhost:4444 -Dheadless=true
       - name: Keep reports and screenshots
         if: always()
         uses: actions/upload-artifact@v7

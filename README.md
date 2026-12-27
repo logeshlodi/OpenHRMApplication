@@ -1,6 +1,6 @@
-# OpenHRMApplication
+# project-pom-orangehrm
 
-[![CI](https://github.com/logeshlodi/OpenHRMApplication/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/OpenHRMApplication/actions/workflows/ci.yml)
+[![CI](https://github.com/logeshlodi/project-pom-orangehrm/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/project-pom-orangehrm/actions/workflows/ci.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-green)
 ![TestNG 7.13](https://img.shields.io/badge/TestNG-7.13-orange)
@@ -27,7 +27,7 @@ two-test framework and was modernized in December 2026 for OrangeHRM 5, Java 25 
 13. Headless, cross-browser and Selenium Grid runs
 14. CI on GitHub Actions
 
-The full path, with what to read and try at each step, is in [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md).
+The full path, with what to read and try at each step, is in [docs/learning-roadmap.md](docs/learning-roadmap.md).
 
 ## Technology stack
 
@@ -39,26 +39,27 @@ The full path, with what to read and try at each step, is in [docs/LEARNING-ROAD
 | TestNG | 7.13.0 | Test runner: suites, groups, data providers, listeners |
 | AssertJ | 3.27.7 | Fluent and soft assertions |
 | Log4j 2 | 2.26.1 | Logging |
-| Maven Surefire | 3.5.6 | Runs the TestNG suite files (see [why 3.5.x](docs/FRAMEWORK-DESIGN.md#why-surefire-35)) |
+| Maven Surefire | 3.5.6 | Runs the TestNG suite files (see [why 3.5.x](docs/framework-design.md#why-surefire-35)) |
 | GitHub Actions | | Unit checks, Chrome, Firefox, Edge and Grid runs |
 
 ## Folder structure
 
 ```
-OpenHRMApplication/                 repository root
+project-pom-orangehrm/                 repository root
 ├── .github/                        CI workflow, Dependabot, issue and PR templates
 ├── docs/                           learning roadmap, design notes, interview prep, setup, report
 ├── pom.xml
 ├── mvnw, mvnw.cmd, .mvn/           Maven wrapper
-├── HRMTestNG.xml                   full suite: unit checks + all browser tests
-├── smoke.xml                       tests tagged "smoke"
-├── unit.xml                        unit checks only (no browser)
+├── suites/                         TestNG suite files
+│   ├── regression.xml              full suite: unit checks + all browser tests
+│   ├── smoke.xml                   tests tagged "smoke"
+│   └── unit.xml                    unit checks only (no browser)
 └── src/test/
-    ├── java/com/lodi/orangehrm/
+    ├── java/io/github/logeshlodi/orangehrm/
     │   ├── config/             Config: file < environment < -D flags
     │   ├── driver/             BrowserType, DriverFactory, DriverManager (one browser per thread)
     │   ├── pages/              BasePage, LoginPage, DashboardPage, LeaveListPage, SystemUsersPage
-    │   │   └── components/     SideMenu, TopBar
+    │   │   └── components/     SideMenuComponent, TopBarComponent
     │   ├── listeners/          RetryAnalyzer, RetryTransformer, ScreenshotOnFailureListener
     │   ├── tests/              BaseTest and the browser tests
     │   └── unit/               fast checks of the framework itself
@@ -79,12 +80,12 @@ All commands run from the repository root. On Windows use `mvnw.cmd` instead of 
 
 | What | Command |
 |---|---|
-| Unit checks only (no browser, a few seconds) | `./mvnw test -Dsuite=unit.xml` |
+| Unit checks only (no browser, a few seconds) | `./mvnw test -Dsuite=suites/unit.xml` |
 | Full suite on Chrome | `./mvnw test` |
 | Full suite headless on Firefox | `./mvnw test -Dbrowser=firefox -Dheadless=true` |
-| Smoke tests only | `./mvnw test -Dsuite=smoke.xml` |
+| Smoke tests only | `./mvnw test -Dsuite=suites/smoke.xml` |
 | One test class (skips the suite file and its listeners) | `./mvnw test -Dtest=LoginTest` |
-| On a Selenium Grid | `./mvnw test -Dsuite=smoke.xml -Dgrid.url=http://localhost:4444` |
+| On a Selenium Grid | `./mvnw test -Dsuite=suites/smoke.xml -Dgrid.url=http://localhost:4444` |
 
 To start a local Grid with Docker: `docker run -d -p 4444:4444 --shm-size=2g selenium/standalone-chrome`.
 
@@ -119,11 +120,11 @@ and pass them from a secret store as `ORANGEHRM_PASSWORD`.
 
 ## Documentation
 
-- [Learning roadmap](docs/LEARNING-ROADMAP.md): the order to study this project in
-- [Framework design](docs/FRAMEWORK-DESIGN.md): every pattern used, why, and when not to use it
-- [Interview preparation](docs/INTERVIEW-PREP.md): beginner to advanced questions per topic
-- [Setup and troubleshooting](docs/SETUP-AND-TROUBLESHOOTING.md): IDE setup and common errors
-- [Modernization report](docs/MODERNIZATION-REPORT.md): what changed in 2026, file by file, and the validation results
+- [Learning roadmap](docs/learning-roadmap.md): the order to study this project in
+- [Framework design](docs/framework-design.md): every pattern used, why, and when not to use it
+- [Interview preparation](docs/interview-prep.md): beginner to advanced questions per topic
+- [Setup and troubleshooting](docs/setup-and-troubleshooting.md): IDE setup and common errors
+- [Modernization report](docs/modernization-report.md): what changed in 2026, file by file, and the validation results
 
 ## Future enhancements
 
