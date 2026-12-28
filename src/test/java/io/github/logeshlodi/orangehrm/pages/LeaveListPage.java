@@ -6,6 +6,10 @@ import java.util.regex.Pattern;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
+import io.github.logeshlodi.orangehrm.pages.components.AutocompleteComponent;
+import io.github.logeshlodi.orangehrm.pages.components.DatePickerComponent;
+import io.github.logeshlodi.orangehrm.pages.components.DropdownComponent;
+
 /**
  * Leave List. For an admin it opens filtered to leave requests that are pending approval, which
  * is what the old "Pending Leave Requests" dashboard panel showed in OrangeHRM 4.
@@ -44,6 +48,29 @@ public class LeaveListPage extends BasePage {
     public String statusFilter() {
         return all(STATUS_CHIPS).stream().map(chip -> chip.getText().trim())
                 .reduce((a, b) -> a + ", " + b).orElse("");
+    }
+
+    /** Dec 2026, widget examples: the From Date field with its calendar. */
+    public DatePickerComponent fromDate() {
+        return new DatePickerComponent(driver, "From Date");
+    }
+
+    public DatePickerComponent toDate() {
+        return new DatePickerComponent(driver, "To Date");
+    }
+
+    /** "Show Leave with Status": a multi-select whose choices show as chips. */
+    public DropdownComponent statusField() {
+        return new DropdownComponent(driver, "Show Leave with Status");
+    }
+
+    /** "Leave Type": a single-choice drop-down. */
+    public DropdownComponent leaveType() {
+        return new DropdownComponent(driver, "Leave Type");
+    }
+
+    public AutocompleteComponent employeeName() {
+        return new AutocompleteComponent(driver, "Employee Name");
     }
 
     /**

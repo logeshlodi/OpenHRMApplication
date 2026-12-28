@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Added a component and a test for every OrangeHRM widget: `DropdownComponent` (single choice and
+  multi-select chips), `AutocompleteComponent`, `DatePickerComponent` (calendar and typing in the
+  field's own format), `TableComponent` (sort menu, select all, row delete button),
+  `ConfirmDialogComponent`, `ToastComponent`, and the pages `EmployeeListPage` and `AddEmployeePage`
+  (photo upload, "Create Login Details" switch, radio buttons). Tests in `tests/widgets`, run by
+  `suites/regression.xml` in every browser job. They read, fill in and cancel; nothing is saved or
+  deleted on the shared demo. See [docs/widgets.md](docs/widgets.md).
+
 - Renamed to the naming convention shared by all the learning repos: package
   `io.github.logeshlodi.orangehrm` (was `com.lodi.orangehrm`), suite files in `suites/`
   (`HRMTestNG.xml` is now `suites/regression.xml`; `smoke.xml` and `unit.xml` moved there too),
