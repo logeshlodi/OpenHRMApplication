@@ -39,7 +39,7 @@ public class SystemUsersPage extends BasePage {
 
     public SystemUsersPage waitUntilLoaded() {
         waitForUrlToContain("/admin/viewSystemUsers");
-        waitForSpinnerToGo();
+        waitForRecordsLabel();
         return this;
     }
 

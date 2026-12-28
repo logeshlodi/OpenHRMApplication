@@ -1,6 +1,8 @@
 package io.github.logeshlodi.orangehrm.pages.components;
 
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -17,13 +19,34 @@ public class TableComponent extends BasePage {
 
     private static final By ROWS = By.cssSelector(".oxd-table-body .oxd-table-card");
     private static final By CELLS = By.cssSelector("div[role='cell']");
+    private static final Pattern COUNT = Pattern.compile("\\((\\d+)\\)");
+    private static final int PAGE_SIZE = 50;
 
     public TableComponent(WebDriver driver) {
         super(driver);
     }
 
+    /**
+     * How many rows the table shows. Dec 2026: waits until the rows drawn match the "(n) Records
+     * Found" label (at most one page of 50), because CI read 0 rows while the table was still loading.
+     */
     public int rowCount() {
-        return all(ROWS).size();
+        waitForRecordsLabel();
+        return retryWhenStale(() -> {
+            int drawn = all(ROWS).size();
+            int expected = recordsInLabel();
+            return expected < 0 || drawn == Math.min(expected, PAGE_SIZE) ? drawn : null;
+        });
+    }
+
+    /** The number in "(3) Records Found", 0 for "No Records Found", or -1 if there is no number. */
+    private int recordsInLabel() {
+        String label = recordsLabelText();
+        if (label.startsWith("No")) {
+            return 0;
+        }
+        Matcher m = COUNT.matcher(label);
+        return m.find() ? Integer.parseInt(m.group(1)) : -1;
     }
 
     /** One column's values, top to bottom; index 0 is the first column after the check box. */

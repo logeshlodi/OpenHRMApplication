@@ -82,6 +82,16 @@ public abstract class BasePage {
         waitForSpinnerToGo();
     }
 
+    /**
+     * Waits for a table page's first load: the "(n) Records Found" label is shown and the spinner
+     * has gone. Dec 2026: CI caught the Users page being read (and filtered) while its first load
+     * was still running, so a later wait saw that first load finish and took it for the search.
+     */
+    protected void waitForRecordsLabel() {
+        visible(RECORDS_LABEL);
+        waitForSpinnerToGo();
+    }
+
     /** The records label's text now, or "" if the page has none. */
     protected String recordsLabelText() {
         return all(RECORDS_LABEL).stream().findFirst().map(e -> e.getText().trim()).orElse("");

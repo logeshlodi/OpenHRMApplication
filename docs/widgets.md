@@ -28,7 +28,7 @@ The login is the one the demo prints on its own login page (Admin / admin123).
 The OrangeHRM demo is used by many people at once and is reset now and then, so these tests:
 
 - never press Save or Delete: they fill in, choose, open and cancel;
-- read what is there (the first hint, the first row with a trash button) instead of expecting fixed
+- read what is there (the first hint, the last row, not the logged-in Admin) instead of expecting fixed
   employees or users, because other people add and remove them;
 - compare a sorted column only by its first values, because the server's sort order for odd user
   names (digits, symbols) is not Java's.
