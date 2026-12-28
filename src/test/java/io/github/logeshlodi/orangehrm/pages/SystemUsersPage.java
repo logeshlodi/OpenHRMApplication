@@ -45,7 +45,11 @@ public class SystemUsersPage extends BasePage {
 
     /** Same page, reached through the top bar's drop-down, the way the old test hovered to it. */
     public SystemUsersPage openFromTopBar() {
+        // Dec 2026: the link reloads this same page, so its URL and records label are already there.
+        // Wait for the old page to go first, or the filter is typed into a page that is about to reload.
+        WebElement oldPage = driver.findElement(By.tagName("html"));
         topBar.openTabMenu("User Management", "Users");
+        waitForPageToBeReplaced(oldPage);
         return waitUntilLoaded();
     }
 

@@ -92,6 +92,15 @@ public abstract class BasePage {
         waitForSpinnerToGo();
     }
 
+    /** Waits (up to 10 seconds) for a full page load to replace the element; carries on if none happens. */
+    protected void waitForPageToBeReplaced(WebElement old) {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.stalenessOf(old));
+        } catch (TimeoutException e) {
+            log.debug("The page was not reloaded; carrying on");
+        }
+    }
+
     /** The records label's text now, or "" if the page has none. */
     protected String recordsLabelText() {
         return all(RECORDS_LABEL).stream().findFirst().map(e -> e.getText().trim()).orElse("");
