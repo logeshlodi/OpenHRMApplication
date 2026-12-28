@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.openqa.selenium.Capabilities;
+import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -53,6 +54,10 @@ public final class DriverFactory {
         return switch (browser) {
             case CHROME -> {
                 ChromeOptions options = new ChromeOptions();
+                // Dec 2026: on some CI runs every Chrome page load of the demo hung until the timeout
+                // ("Timed out receiving message from renderer"), waiting on a slow extra resource.
+                // EAGER returns once the HTML is parsed; the pages' explicit waits do the rest.
+                options.setPageLoadStrategy(PageLoadStrategy.EAGER);
                 options.addArguments("--window-size=1920,1080", "--disable-search-engine-choice-screen");
                 if (headless) {
                     options.addArguments("--headless=new");
@@ -71,6 +76,7 @@ public final class DriverFactory {
             }
             case EDGE -> {
                 EdgeOptions options = new EdgeOptions();
+                options.setPageLoadStrategy(PageLoadStrategy.EAGER); // same reason as Chrome above
                 options.addArguments("--window-size=1920,1080");
                 if (headless) {
                     options.addArguments("--headless=new");

@@ -41,6 +41,14 @@ public class DriverOptionsTest {
     }
 
     @Test(groups = "unit")
+    public void chromeAndEdgeLoadPagesEagerly() {
+        assertThat(DriverOptionsTestUtils.options(BrowserType.CHROME, true).getCapability("pageLoadStrategy"))
+                .hasToString("eager");
+        assertThat(DriverOptionsTestUtils.options(BrowserType.EDGE, true).getCapability("pageLoadStrategy"))
+                .hasToString("eager");
+    }
+
+    @Test(groups = "unit")
     public void browserNamesMatchTheGrid() {
         assertThat(DriverOptionsTestUtils.options(BrowserType.CHROME, true).getBrowserName()).isEqualTo("chrome");
         assertThat(DriverOptionsTestUtils.options(BrowserType.FIREFOX, true).getBrowserName()).isEqualTo("firefox");
