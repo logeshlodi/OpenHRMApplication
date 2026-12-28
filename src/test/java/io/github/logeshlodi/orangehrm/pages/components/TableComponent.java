@@ -60,9 +60,14 @@ public class TableComponent extends BasePage {
         return all(By.xpath("//button[normalize-space()='Delete Selected']")).stream().anyMatch(WebElement::isDisplayed);
     }
 
-    /** Presses the trash button of the first row that has one, which opens "Are you Sure?". Nothing is deleted yet. */
-    public ConfirmDialogComponent askToDeleteFirstDeletableRow() {
-        click(By.xpath("(//div[contains(@class,'oxd-table-body')]//button[not(@disabled)][.//i[contains(@class,'bi-trash')]])[1]"));
+    /**
+     * Presses the trash button of the last row, which opens "Are you Sure?". Nothing is deleted
+     * yet. Not the first row: on the Users page that is the logged-in Admin, who cannot be deleted,
+     * so its button opens no dialog.
+     */
+    public ConfirmDialogComponent askToDeleteLastRow() {
+        waitForSpinnerToGo();
+        click(By.xpath("(//div[contains(@class,'oxd-table-body')]//button[not(@disabled)][.//i[contains(@class,'bi-trash')]])[last()]"));
         return new ConfirmDialogComponent(driver).waitUntilOpen();
     }
 }

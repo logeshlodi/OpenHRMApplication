@@ -43,7 +43,7 @@ public class TableWidgetsTest extends BaseTest {
         SystemUsersPage users = loginAsAdmin().sideMenu().openAdmin();
         int rows = users.table().rowCount();
 
-        ConfirmDialogComponent dialog = users.table().askToDeleteFirstDeletableRow();
+        ConfirmDialogComponent dialog = users.table().askToDeleteLastRow();
         assertThat(dialog.title()).isEqualTo("Are you Sure?");
         assertThat(dialog.message()).contains("permanently deleted");
         dialog.cancel();

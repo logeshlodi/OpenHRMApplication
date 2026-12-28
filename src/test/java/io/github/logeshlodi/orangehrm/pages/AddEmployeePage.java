@@ -23,11 +23,19 @@ public class AddEmployeePage extends BasePage {
         super(driver);
     }
 
+    /** OrangeHRM covers a form with this while it loads or saves; a click on the form then lands on it. */
+    private static final By FORM_LOADER = By.cssSelector(".oxd-form-loader");
+
     public AddEmployeePage waitUntilLoaded() {
         waitForUrlToContain("/pim/addEmployee");
         waitForSpinnerToGo();
         visible(By.name("firstName"));
+        waitForFormLoaderToGo();
         return this;
+    }
+
+    private void waitForFormLoaderToGo() {
+        wait.until(org.openqa.selenium.support.ui.ExpectedConditions.invisibilityOfElementLocated(FORM_LOADER));
     }
 
     public AddEmployeePage typeName(String first, String middle, String last) {
@@ -56,6 +64,7 @@ public class AddEmployeePage extends BasePage {
 
     /** "Create Login Details": a switch (a styled check box) that shows the login fields. */
     public AddEmployeePage switchOnLoginDetails() {
+        waitForFormLoaderToGo();
         click(LOGIN_SWITCH);
         visible(By.xpath("//label[normalize-space()='Username']"));
         return this;
@@ -67,6 +76,7 @@ public class AddEmployeePage extends BasePage {
 
     /** Status of the new login: the radio button "Enabled" or "Disabled". */
     public AddEmployeePage chooseStatus(String status) {
+        waitForFormLoaderToGo();
         click(By.xpath("//div[contains(@class,'oxd-radio-wrapper')]/label[normalize-space()='" + status + "']"));
         return this;
     }
