@@ -6,6 +6,10 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
+import io.github.logeshlodi.orangehrm.pages.components.AutocompleteComponent;
+import io.github.logeshlodi.orangehrm.pages.components.DropdownComponent;
+import io.github.logeshlodi.orangehrm.pages.components.TableComponent;
+import io.github.logeshlodi.orangehrm.pages.components.ToastComponent;
 import io.github.logeshlodi.orangehrm.pages.components.TopBarComponent;
 
 /**
@@ -35,13 +39,17 @@ public class SystemUsersPage extends BasePage {
 
     public SystemUsersPage waitUntilLoaded() {
         waitForUrlToContain("/admin/viewSystemUsers");
-        waitForSpinnerToGo();
+        waitForRecordsLabel();
         return this;
     }
 
     /** Same page, reached through the top bar's drop-down, the way the old test hovered to it. */
     public SystemUsersPage openFromTopBar() {
+        // Dec 2026: the link reloads this same page, so its URL and records label are already there.
+        // Wait for the old page to go first, or the filter is typed into a page that is about to reload.
+        WebElement oldPage = driver.findElement(By.tagName("html"));
         topBar.openTabMenu("User Management", "Users");
+        waitForPageToBeReplaced(oldPage);
         return waitUntilLoaded();
     }
 
@@ -74,6 +82,33 @@ public class SystemUsersPage extends BasePage {
 
     public List<String> statuses() {
         return column(STATUS_COLUMN);
+    }
+
+    /** Dec 2026, widget examples: the User Role drop-down as a component. */
+    public DropdownComponent userRole() {
+        return new DropdownComponent(driver, "User Role");
+    }
+
+    /** The Employee Name autocomplete. */
+    public AutocompleteComponent employeeName() {
+        return new AutocompleteComponent(driver, "Employee Name");
+    }
+
+    /** The results table: sorting, check boxes and the delete confirmation. */
+    public TableComponent table() {
+        return new TableComponent(driver);
+    }
+
+    /** The toast OrangeHRM shows after a search, for example "No Records Found". */
+    public ToastComponent toast() {
+        return new ToastComponent(driver);
+    }
+
+    /** Presses Search when no row is expected: there is no new records label to wait for, only a toast. */
+    public SystemUsersPage searchExpectingNoResults() {
+        log.info("Searching system users, expecting no results");
+        click(SEARCH);
+        return this;
     }
 
     private SystemUsersPage choose(String label, String option) {

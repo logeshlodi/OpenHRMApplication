@@ -26,6 +26,9 @@ two-test framework and was modernized in December 2026 for OrangeHRM 5, Java 25 
 12. Screenshots and page HTML on failure
 13. Headless, cross-browser and Selenium Grid runs
 14. CI on GitHub Actions
+15. Every OrangeHRM widget as a component (Dec 2026): drop-downs and multi-selects, autocomplete,
+    date picker, file upload, switch and radio buttons, tables (sort, select all), modal dialog and
+    toast. See [docs/widgets.md](docs/widgets.md).
 
 The full path, with what to read and try at each step, is in [docs/learning-roadmap.md](docs/learning-roadmap.md).
 
@@ -58,10 +61,13 @@ project-pom-orangehrm/                 repository root
     ├── java/io/github/logeshlodi/orangehrm/
     │   ├── config/             Config: file < environment < -D flags
     │   ├── driver/             BrowserType, DriverFactory, DriverManager (one browser per thread)
-    │   ├── pages/              BasePage, LoginPage, DashboardPage, LeaveListPage, SystemUsersPage
-    │   │   └── components/     SideMenuComponent, TopBarComponent
+    │   ├── pages/              BasePage, LoginPage, DashboardPage, LeaveListPage, SystemUsersPage,
+    │   │                       EmployeeListPage, AddEmployeePage
+    │   │   └── components/     SideMenuComponent, TopBarComponent, and the widget components
+    │   │                       (Dropdown, Autocomplete, DatePicker, Table, ConfirmDialog, Toast)
     │   ├── listeners/          RetryAnalyzer, RetryTransformer, ScreenshotOnFailureListener
     │   ├── tests/              BaseTest and the browser tests
+    │   │   └── widgets/        one test class per OrangeHRM widget
     │   └── unit/               fast checks of the framework itself
     └── resources/
         ├── config.properties   default settings
@@ -84,6 +90,7 @@ All commands run from the repository root. On Windows use `mvnw.cmd` instead of 
 | Full suite on Chrome | `./mvnw test` |
 | Full suite headless on Firefox | `./mvnw test -Dbrowser=firefox -Dheadless=true` |
 | Smoke tests only | `./mvnw test -Dsuite=suites/smoke.xml` |
+| The widget tests only | `./mvnw test -Dtest='*Widget*Test'` (the full suite runs them too) |
 | One test class (skips the suite file and its listeners) | `./mvnw test -Dtest=LoginTest` |
 | On a Selenium Grid | `./mvnw test -Dsuite=suites/smoke.xml -Dgrid.url=http://localhost:4444` |
 
@@ -124,6 +131,7 @@ and pass them from a secret store as `ORANGEHRM_PASSWORD`.
 - [Framework design](docs/framework-design.md): every pattern used, why, and when not to use it
 - [Interview preparation](docs/interview-prep.md): beginner to advanced questions per topic
 - [Setup and troubleshooting](docs/setup-and-troubleshooting.md): IDE setup and common errors
+- [Widgets](docs/widgets.md): every OrangeHRM widget, its component and its test
 - [Modernization report](docs/modernization-report.md): what changed in 2026, file by file, and the validation results
 
 ## Future enhancements

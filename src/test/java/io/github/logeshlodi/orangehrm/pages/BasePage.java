@@ -82,6 +82,25 @@ public abstract class BasePage {
         waitForSpinnerToGo();
     }
 
+    /**
+     * Waits for a table page's first load: the "(n) Records Found" label is shown and the spinner
+     * has gone. Dec 2026: CI caught the Users page being read (and filtered) while its first load
+     * was still running, so a later wait saw that first load finish and took it for the search.
+     */
+    protected void waitForRecordsLabel() {
+        visible(RECORDS_LABEL);
+        waitForSpinnerToGo();
+    }
+
+    /** Waits (up to 10 seconds) for a full page load to replace the element; carries on if none happens. */
+    protected void waitForPageToBeReplaced(WebElement old) {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.stalenessOf(old));
+        } catch (TimeoutException e) {
+            log.debug("The page was not reloaded; carrying on");
+        }
+    }
+
     /** The records label's text now, or "" if the page has none. */
     protected String recordsLabelText() {
         return all(RECORDS_LABEL).stream().findFirst().map(e -> e.getText().trim()).orElse("");

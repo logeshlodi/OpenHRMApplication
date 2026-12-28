@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 import io.github.logeshlodi.orangehrm.pages.BasePage;
+import io.github.logeshlodi.orangehrm.pages.EmployeeListPage;
 import io.github.logeshlodi.orangehrm.pages.LeaveListPage;
 import io.github.logeshlodi.orangehrm.pages.SystemUsersPage;
 
@@ -25,6 +26,11 @@ public class SideMenuComponent extends BasePage {
     public LeaveListPage openLeave() {
         open("Leave");
         return new LeaveListPage(driver).waitUntilLoaded();
+    }
+
+    public EmployeeListPage openPim() {
+        open("PIM");
+        return new EmployeeListPage(driver).waitUntilLoaded();
     }
 
     private void open(String item) {

@@ -40,4 +40,11 @@
             <class name="io.github.logeshlodi.orangehrm.tests.UserRoleTest"/>
         </classes>
     </test>
+
+    <!-- Dec 2026: one test class per OrangeHRM widget (see docs/widgets.md). Read, fill and cancel only. -->
+    <test name="OrangeHRM widgets">
+        <packages>
+            <package name="io.github.logeshlodi.orangehrm.tests.widgets"/>
+        </packages>
+    </test>
 </suite>
