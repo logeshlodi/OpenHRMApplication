@@ -130,6 +130,7 @@ and pass them from a secret store as `ORANGEHRM_PASSWORD`.
 - [Learning roadmap](docs/learning-roadmap.md): the order to study this project in
 - [Framework design](docs/framework-design.md): every pattern used, why, and when not to use it
 - [Interview preparation](docs/interview-prep.md): beginner to advanced questions per topic
+- [How to explain this repo in an interview](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview): a two-minute walkthrough of the framework's layers, design choices, one problem solved and follow-up questions
 - [Setup and troubleshooting](docs/setup-and-troubleshooting.md): IDE setup and common errors
 - [Widgets](docs/widgets.md): every OrangeHRM widget, its component and its test
 - [Modernization report](docs/modernization-report.md): what changed in 2026, file by file, and the validation results

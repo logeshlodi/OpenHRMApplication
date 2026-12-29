@@ -3,6 +3,41 @@
 Questions grouped by topic, from beginner to advanced, with a short answer for each and where to
 see it in this project. Practise by answering out loud before reading the answer.
 
+## How to explain this repo in an interview
+
+Use this when the interviewer says "walk me through your framework". Open the files as you talk.
+
+**Two-minute answer**
+
+"This is a Selenium, TestNG and Page Object Model framework in Java, written against the public OrangeHRM demo. It started in 2021 as a two-test OrangeHRM 4 framework, and I modernized it in December 2026 for OrangeHRM 5. It is a learning and portfolio repo, not a company project. The stack is Java 25, Maven 3.10.3 through the wrapper, Selenium 4.55.0, TestNG 7.13.0, AssertJ 3.27.7 and Log4j 2.26.1. Config is `config/Config` with `config.properties`, overridden by environment variables and `-D` flags. The driver layer is `DriverFactory` for Chrome, Firefox, Edge or a Grid, and `DriverManager` keeps one browser per thread. Pages extend `BasePage`, which holds the explicit waits, and shared parts such as the side menu are components in `pages/components/`. Tests extend `BaseTest`, which opens a fresh browser per test. The listeners add retry and save a screenshot and the page HTML on failure. Reports are TestNG's own plus the Log4j log. Suites in `suites/` split unit checks, smoke and regression. CI runs the unit checks on Ubuntu and Windows, the full suite headless on Chrome, Firefox and Edge against the live demo, and the smoke suite on a Selenium Grid container. It shows I can bring a broken framework back to green and keep it simple."
+
+**Design choices and why**
+
+- **A test talks only to pages, a page only to the driver.** Nothing below `tests/` knows TestNG except the listeners, so a locator change touches one class.
+- **`LoginPage` uses `@FindBy` with `PageFactory`, the other pages use plain `By` locators.** Both styles are shown, so the trade-off can be discussed.
+- **`DriverManager` keeps the driver in a `ThreadLocal`,** so the suite can run in parallel. `BaseTest` quits it after every test.
+- **Surefire is pinned to 3.5.6.** Surefire 3.6 runs TestNG through the JUnit Platform and stops reading suite XML files, and suite files are a core lesson here. The trade-off is an older plugin and a Dependabot ignore rule.
+- **Tests check facts that stay true on a shared demo,** for example that the leave list count matches its rows, not that it is 0. Nothing is saved or deleted.
+
+**One problem I solved**
+
+- **Situation:** the public demo had moved to OrangeHRM 5, so both original tests failed on locators that no longer existed, and the build needed a `D:\` chromedriver path.
+- **Task:** make the framework run again on any machine and in CI.
+- **Action:** I rewrote the page objects for OrangeHRM 5, let Selenium Manager find the drivers, and fixed what the first CI runs found, for example waiting for the "(n) Records Found" label to change after Search.
+- **Result:** the modernization report records 8 UI runs and 22 unit checks passing on Chrome, Firefox and Edge, and the smoke suite passing on Grid, with no retries ([modernization-report.md](modernization-report.md)).
+
+**Follow-up questions to expect**
+
+- *How do you handle a custom drop-down that is not a `<select>`?* `DropdownComponent` opens the list and chooses an option by its text ([widgets.md](widgets.md)).
+- *Where does the password come from?* The default is the demo's public login. For a real app it comes from a secret store as `ORANGEHRM_PASSWORD` (`Config`).
+- *Does retry hide real failures?* It is one retry by default (`retry.count`), only for UI tests, and every retried test still saves a screenshot. Set `-Dretry.count=0` to see each first failure.
+
+**If they ask what you would improve**
+
+- Run OrangeHRM in Docker in CI so the tests own their data, then add create and delete user tests.
+- Log in through the API to cut test time, and API tests for the REST endpoints.
+- Move test selection to Surefire groups and drop the Surefire pin (modernization report, Future improvements).
+
 ## 1. Selenium WebDriver basics
 
 **Beginner**
