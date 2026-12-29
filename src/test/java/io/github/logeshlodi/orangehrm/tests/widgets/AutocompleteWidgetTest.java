@@ -20,6 +20,8 @@ public class AutocompleteWidgetTest extends BaseTest {
         assertThat(hints).isNotEmpty().doesNotContain("No Records Found");
 
         String first = hints.get(0);
-        assertThat(employee.pick(first).value()).isEqualTo(first);
+        // The input keeps the empty middle name as a second space ("sahi  123"); the hint text
+        // collapses it, so compare the two with their spaces collapsed.
+        assertThat(employee.pick(first).value().trim().replaceAll("\\s+", " ")).isEqualTo(first);
     }
 }
