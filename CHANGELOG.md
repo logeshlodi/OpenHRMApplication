@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Interview notes (December 29, 2026)
+
+- `docs/interview-prep.md`: new section "How to explain this repo in an interview" (two-minute answer walking through the config, driver, page, test, listener, suite and CI layers; design choices; one problem solved; follow-up questions; improvements), linked from the README.
+
 - Added a component and a test for every OrangeHRM widget: `DropdownComponent` (single choice and
   multi-select chips), `AutocompleteComponent`, `DatePickerComponent` (calendar and typing in the
   field's own format), `TableComponent` (sort menu, select all, row delete button),
